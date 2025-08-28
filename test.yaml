@@ -1,0 +1,10 @@
+session_name: my_session
+windows:
+  - name: editor
+    panes:
+      - command: nvim
+      - command: nix-shell -p htop --run htop
+  - name: server
+    panes:
+      - command: nix-shell -p python3 --run "python3 -m http.server"
+      - command: tail -f /var/log/syslog
