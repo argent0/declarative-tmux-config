@@ -1,10 +1,29 @@
 # tmux_manager.py
 import os
-from typing import Any, Dict
+from typing import Any, Dict, List
 
 import libtmux
 
-import sys
+
+def _setup_panes(window: libtmux.Window, panes: List[Dict[str, str]], root: str | None) -> None:
+    """
+    Sets up panes in a given window based on the pane configurations.
+
+    :param window: The tmux window to set up.
+    :param panes: List of pane configurations.
+    :param root: Optional root directory for start_directory.
+    """
+    if not panes:
+        return
+
+    first_pane = window.attached_pane
+    first_pane.send_keys(panes[0]["command"])
+
+    for pane_config in panes[1:]:
+        new_pane = window.split_window(vertical=False, start_directory=root)
+        new_pane.send_keys(pane_config["command"])
+
+    window.select_layout("even-horizontal")
 
 
 def create_session(config: Dict[str, Any]) -> None:
@@ -29,30 +48,21 @@ def create_session(config: Dict[str, Any]) -> None:
         session_name=session_name, start_directory=root, attach=False
     )
 
-    # sys.exit(0)
+    # Since at least one window is guaranteed by validation
+    first_win_config = config["windows"][0]
+    first_window = session.new_window(
+        window_name=first_win_config["name"], start_directory=root
+    )
 
-    # Remove any initial windows created by default
-    # for window in list(session.windows):
-    #     window.kill_window()
+    # Kill the default initial window
+    session.windows[0].kill_window()
 
+    # Set up panes for the first window
+    _setup_panes(first_window, first_win_config["panes"], root)
 
-    for win_config in config["windows"]:
+    # Create and set up remaining windows
+    for win_config in config["windows"][1:]:
         window = session.new_window(
             window_name=win_config["name"], start_directory=root
         )
-
-        panes = win_config["panes"]
-        if not panes:
-            continue
-
-        # Set up the first pane
-        first_pane = window.attached_pane
-        first_pane.send_keys(panes[0]["command"])
-
-        # Create additional panes with vertical splits (left-right)
-        for pane_config in panes[1:]:
-            new_pane = window.split_window(vertical=False, start_directory=root)
-            new_pane.send_keys(pane_config["command"])
-
-        # Apply an even horizontal layout for better usability
-        window.select_layout("even-horizontal")
+        _setup_panes(window, win_config["panes"], root)
