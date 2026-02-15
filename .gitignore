@@ -1,1 +1,6 @@
 tmux_manager
+
+
+# Added by cargo
+
+/target

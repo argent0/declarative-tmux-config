@@ -6,19 +6,12 @@ A tool to create tmux sessions using a declarative YAML configuration.
 
 "declarative-tmux-session" is a command-line tool that allows users to define and create tmux sessions using a simple YAML configuration file. This tool simplifies the process of setting up complex tmux environments by allowing users to specify windows, panes, and commands in a structured format.
 
-The tool is written in C++ and uses the `yaml-cpp` library to parse configuration files. It interacts directly with `tmux` via system calls to set up the session, windows, and panes.
+The tool is rewritten in Rust for better performance, safety, and maintainability.
 
 ## Requirements
 
-- C++17 compiler (e.g., g++)
-- `yaml-cpp` library
+- Rust (latest stable)
 - `tmux` installed and in your PATH
-
-### Installing Dependencies (Linux/Ubuntu)
-
-```bash
-sudo apt-get install libyaml-cpp-dev tmux
-```
 
 ## Installation
 
@@ -28,9 +21,9 @@ sudo apt-get install libyaml-cpp-dev tmux
    cd declarative-tmux-session
    ```
 
-2. Compile the project:
+2. Build and install:
    ```bash
-   g++ -o tmux_manager main.cpp config_parser.cpp tmux_manager.cpp -lyaml-cpp
+   cargo install --path .
    ```
 
 ## Usage
@@ -38,7 +31,7 @@ sudo apt-get install libyaml-cpp-dev tmux
 Run the tool by providing the path to your YAML configuration file:
 
 ```bash
-./tmux_manager path/to/your/config.yaml
+declarative-tmux-config path/to/your/config.yaml
 ```
 
 ### Sample YAML Configuration
@@ -69,18 +62,12 @@ tmux attach -t my_session
 ### Error Handling
 
 - If a session with the same name already exists, the tool will report an error and exit.
-- The tool expands environment variables and tilde (`~`) in the `root` path using `wordexp`.
+- The tool expands environment variables and tilde (`~`) in the `root` path.
 - YAML configuration is validated for required fields.
-
-## Project Structure
-
-- `main.cpp`: Entry point, handles command-line arguments.
-- `config_parser.cpp` / `.h`: Handles loading and validating the YAML configuration.
-- `tmux_manager.cpp` / `.h`: Manages the creation of tmux sessions, windows, and panes.
 
 ## Version
 
-0.2.0 (C++ Rewrite)
+0.3.0 (Rust Rewrite)
 
 ## License
 
