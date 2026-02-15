@@ -1,30 +1,40 @@
-# declarative-tmux-session
+# declarative-tmux-config
 
 A tool to create tmux sessions using a declarative YAML configuration.
 
 ## Description
 
-"declarative-tmux-session" is a command-line tool that allows users to define and create tmux sessions using a simple YAML configuration file. This tool simplifies the process of setting up complex tmux environments by allowing users to specify windows, panes, and commands in a structured format.
+`declarative-tmux-config` is a command-line tool that allows you to define and manage tmux sessions using a simple YAML configuration file. This tool simplifies setting up complex tmux environments by allowing you to specify windows, panes, and commands in a structured format.
 
-The tool is rewritten in Rust for better performance, safety, and maintainability.
+The tool is written in Rust for performance, safety, and maintainability.
 
 ## Requirements
 
-- Rust (latest stable)
-- `tmux` installed and in your PATH
+- [Rust](https://www.rust-lang.org/tools/install) (latest stable)
+- `tmux` installed and available in your `PATH`
 
 ## Installation
 
+### From Source
+
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/declarative-tmux-session.git
-   cd declarative-tmux-session
+   git clone https://github.com/argent0/declarative-tmux-config.git
+   cd declarative-tmux-config
    ```
 
-2. Build and install:
+2. Build and install using `cargo`:
    ```bash
    cargo install --path .
    ```
+
+### Building only
+
+If you just want to build the binary without installing it globally:
+```bash
+cargo build --release
+```
+The binary will be located at `./target/release/declarative-tmux-config`.
 
 ## Usage
 
@@ -67,8 +77,8 @@ tmux attach -t my_session
 
 ## Version
 
-0.3.0 (Rust Rewrite)
+0.1.0 (Rust Rewrite)
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License.
